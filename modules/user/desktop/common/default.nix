@@ -2,8 +2,13 @@
     osConfig,
     lib,
     pkgs,
+    inputs,
     ...
-}: {
+}: let
+    lookingGlassClient = pkgs.callPackage ./looking-glass-client.nix {
+        src = inputs.looking-glass;
+    };
+in {
     imports = [
         ./rofi.nix
         ./waybar.nix
@@ -18,6 +23,8 @@
             grimblast
             satty
             linux-wallpaperengine
+            virt-viewer
+            lookingGlassClient
         ];
 
         programs.yazi = {
