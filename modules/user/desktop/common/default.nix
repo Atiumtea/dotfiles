@@ -27,6 +27,13 @@ in {
             lookingGlassClient
         ];
 
+        # Keep the guest at 1080p instead of following the client window size.
+        xdg.configFile."looking-glass/client.ini".text = ''
+            [win]
+            fullScreen=yes
+            setGuestRes=no
+        '';
+
         programs.yazi = {
             enable = true;
             shellWrapperName = "y";
