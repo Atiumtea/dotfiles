@@ -7,9 +7,16 @@
 }: let
     cfg = config.hostSettings.virtualization;
 
+    # Give the pinned flake source a derivation name.
+    # Nixpkgs KVMFR uses looking-glass-client.src.name to locate module/.
+    lookingGlassSource = pkgs.runCommand "source" {} ''
+        mkdir -p "$out"
+        cp -a ${inputs.looking-glass}/. "$out/"
+    '';
+
     # Build KVMFR from the same pinned B8-rc1 source as the client.
     lookingGlassClient = pkgs.callPackage ../user/desktop/common/looking-glass-client.nix {
-        src = inputs.looking-glass;
+        src = lookingGlassSource;
     };
 
     kvmfr = config.boot.kernelPackages.kvmfr.override {
